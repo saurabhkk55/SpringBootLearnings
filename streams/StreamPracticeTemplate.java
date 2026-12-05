@@ -78,11 +78,11 @@ public class StreamPracticeTemplate {
 
         System.out.print("21. Create a Map of Word Frequencies: ");
 
-//        System.out.println(wordFreq);
+//        System.out.println(fruitFreq);
 
         String str1 = "hello how are you doing";
 
-        System.out.print("22. Count frequency of character in a string and also maintain the insertion order: ");
+        System.out.print("22. Count frequency of each characters in a string and also maintain the insertion order: ");
 
 //        System.out.println(characterFreq);
 
@@ -98,7 +98,7 @@ public class StreamPracticeTemplate {
 
 //        System.out.println(duplicates); // [8, 2, 5]
 
-        List<Object> objectList = Arrays.asList(1, -9, null, "", " ", "     ");
+        List<Object> objectList = Arrays.asList(1, -9, null, "", " ", "     ", "saurabh");
 
         System.out.print("25. Remove: null, empty string \"\", blank strings like \" \" or \"     \": ");
 
@@ -107,7 +107,7 @@ public class StreamPracticeTemplate {
         List<Object> emails = Arrays.asList(88, "yoyo", "saurabh@gmail.com", "joy.com", "Roy12@yahoo.com", "", " ", "   ", null);
         System.out.print("26. Valid emails: ");
 
-//        System.out.println(result2);
+//        System.out.println(validEmails);
 
         System.out.print("27. Count frequency & sort by frequency of character in a string and also maintain the insertion order: ");
         // Sort the map based on frequency (value) using sorted() and then collect into a LinkedHashMap to maintain insertion order.

@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class Employee {
+public class  Employee {
     int empId;
     String name;
     String dept;

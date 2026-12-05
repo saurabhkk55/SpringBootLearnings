@@ -137,3 +137,163 @@ public class OptionalDemo {
 | Utility    | `equals`, `hashCode`, `toString`, `stream`  |
 
 Would you like a real-world example comparing `null` handling vs `Optional`?
+
+
+---
+
+In Java, use `Optional.of()` instead of `Optional.ofNullable()` if you want to throw an exception when a `null` value is passed.
+
+### 1. `Optional.of()` — Throws NullPointerException
+
+```
+String name = null;
+
+Optional<String> optional = Optional.of(name);
+```
+
+Output:
+
+```
+java.lang.NullPointerException
+```
+
+- Does not allow `null`.
+- Throws `NullPointerException` immediately if the value is `null`.
+
+### 2. `Optional.ofNullable()` — Allows null
+
+```
+String name = null;
+
+Optional<String> optional = Optional.ofNullable(name);
+
+System.out.println(optional); // Optional.empty
+```
+
+- Accepts `null`.
+- Returns `Optional.empty()` instead of throwing an exception.
+
+### 3. `orElseThrow()` — Throws a custom exception
+
+If you want to throw a specific exception when the value is absent:
+
+```
+String name = null;
+
+String result = Optional.ofNullable(name)
+        .orElseThrow(() ->
+            new IllegalArgumentException("Name cannot be null")
+        );
+```
+
+Output:
+
+```
+java.lang.IllegalArgumentException: Name cannot be null
+```
+
+### Interview comparison
+
+| Method                       | Accepts null? | Behavior                              |
+| ---------------------------- | ------------- | ------------------------------------- |
+| `Optional.of(value)`         | No            | Throws `NullPointerException`         |
+| `Optional.ofNullable(value)` | Yes           | Returns `Optional.empty()`            |
+| `Optional.empty()`           | N/A           | Creates an empty Optional             |
+| `orElseThrow()`              | N/A           | Throws exception if Optional is empty |
+
+Interview answer: Use `Optional.of()` when the value must not be null. Use `Optional.ofNullable().orElseThrow()` when you want to throw a custom exception for a null value.
+
+---
+
+In Java, `Optional.ifPresentOrElse()` is used to execute one action when a value is present and another action when the value is absent (`null`).
+
+Introduced in Java 9.
+
+### 1. Syntax
+
+```
+optional.ifPresentOrElse(
+    value -> {
+        // Execute if value is present
+    },
+    () -> {
+        // Execute if value is absent
+    }
+);
+```
+
+- First argument: `Consumer<T>` — executes when the value is present.
+- Second argument: `Runnable` — executes when the Optional is empty.
+- Return type: `void`.
+
+### 2. Example: Value is present
+
+```
+String name = "Saurabh";
+
+Optional.ofNullable(name)
+    .ifPresentOrElse(
+        value -> System.out.println("Name: " + value),
+        () -> System.out.println("Name is null")
+    );
+```
+
+Output:
+
+```
+Name: Saurabh
+```
+
+### 3. Example: Throw exception if null
+
+```
+String name = null;
+
+Optional.ofNullable(name)
+    .ifPresentOrElse(
+        value -> System.out.println("Name: " + value),
+        () -> {
+            throw new IllegalArgumentException("Name cannot be null");
+        }
+    );
+```
+
+Output:
+
+```
+java.lang.IllegalArgumentException: Name cannot be null
+```
+
+### 4. Difference between `ifPresent()` and `ifPresentOrElse()`
+
+| Method              | Value present     | Value absent      |
+| ------------------- | ----------------- | ----------------- |
+| `ifPresent()`       | Executes Consumer | Does nothing      |
+| `ifPresentOrElse()` | Executes Consumer | Executes Runnable |
+| `orElseThrow()`     | Returns value     | Throws exception  |
+
+### 5. Real-world example: Spring Boot
+
+```
+Optional<User> userOptional = userRepository.findById(101L);
+
+userOptional.ifPresentOrElse(
+    user -> {
+        System.out.println("User found: " + user.getName());
+    },
+    () -> {
+        throw new RuntimeException("User not found");
+    }
+);
+```
+
+Important: `ifPresentOrElse()` returns `void`, so you cannot use it to return a `User` object.
+
+If you need to return a value or throw an exception, prefer:
+
+```
+User user = userRepository.findById(101L)
+    .orElseThrow(() -> new RuntimeException("User not found"));
+```
+
+Interview tip: Use `ifPresentOrElse()` when you need to perform different actions based on whether the Optional contains a value. Use `orElseThrow()` when you need to retrieve the value or throw an exception.

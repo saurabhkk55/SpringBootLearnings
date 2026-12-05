@@ -19,30 +19,39 @@ public class StreamPractice {
         list.forEach(item -> System.out.print(item + " "));
 
         System.out.print("\n1. Largest: ");
-        list.stream()
-            .max(Integer::compareTo)
-            .ifPresent(System.out::println);
+        int maxi = list.stream()
+                .mapToInt(Integer::intValue)
+                .max()
+                .orElse(-1);
+        System.out.println(maxi);
+
 
         System.out.print("3. Smallest: ");
-        list.stream()
-            .min(Integer::compareTo)
-            .ifPresent(System.out::println);
+        int mini = list.stream()
+                .mapToInt(Integer::intValue)
+                .min()
+                .orElse(-1);
+        System.out.println(mini);
+
 
         System.out.print("4. Second largest: ");
-        list.stream()
-            .distinct()
-            .sorted(Collections.reverseOrder())
-            .skip(1)
-            .findFirst()
-            .ifPresent(System.out::println);
+        Integer secondLargest = list.stream()
+                .distinct()
+                .sorted(Collections.reverseOrder())
+                .skip(1)
+                .findFirst()
+                .orElse(-1);
+        System.out.println(secondLargest);
 
         System.out.print("5. Third smallest: ");
-        list.stream()
+        Integer thirdSmallest = list.stream()
                 .distinct()
                 .sorted(Integer::compareTo)
                 .skip(2)
                 .findFirst()
-                .ifPresent(System.out::println);
+                .orElse(-1);
+        System.out.println(thirdSmallest);
+
 
         System.out.print("6. Count of even numbers: ");
         long evenNumCount = list.stream()
@@ -73,24 +82,27 @@ public class StreamPractice {
         List<String> words = Arrays.asList("appleeeeeeeeeeeeeeeee", "banana", "kiwi", "strawberry", "mango");
 
         System.out.print("14. Find longest string by length: ");
-        words.stream()
-            .max((s1, s2) -> s1.length() - s2.length())
-            .ifPresent(System.out::println);
+        String longestStringByLength = words.stream()
+                .max((s1, s2) -> s1.length() - s2.length())
+                .orElse("");
+        System.out.println(longestStringByLength);
 
         System.out.print("15. Find longest string lexicographically: ");
-        words.stream()
-            .max(String::compareTo)
-            .ifPresent(System.out::println);
+        String longestStringLexicographically = words.stream()
+                .max(String::compareTo)
+                .orElse("");
+        System.out.println(longestStringLexicographically);
+
 
         System.out.println("16. Group Elements by Even and Odd");
         Map<Boolean, List<Integer>> groupedByEvenOdd = list.stream()
-                .collect(Collectors.partitioningBy(n -> n % 2 == 0));
+                .collect(Collectors.partitioningBy(num -> num % 2 == 0));
         System.out.println("\tEven numbers: " + groupedByEvenOdd.get(true));
         System.out.println("\tOdd numbers: " + groupedByEvenOdd.get(false));
 
         System.out.print("17. Concatenate Strings with a Delimiter: ");
         String concatenatedString = words.stream()
-                .collect(Collectors.joining(" - "));
+                .collect(Collectors.joining(", "));
         System.out.println(concatenatedString);
 
         String input = "hello world";
@@ -104,31 +116,32 @@ public class StreamPractice {
         System.out.print("19. Remove duplicates: ");
         String uniqueString = input.chars()
                 .distinct()
-                .mapToObj(c -> (char) c)
+                .mapToObj(ch -> (char) ch)
                 .map(String::valueOf)
                 .collect(Collectors.joining());
         System.out.println(uniqueString);
 
         System.out.print("20. Find the First Non-Repeating Character in a String: ");
-        input.chars()
-                .mapToObj(c -> (char) c)
+        Character firstNonRepeatingCharacter = input.chars()
+                .mapToObj(ch -> (char) ch)
                 .collect(Collectors.groupingBy(ch -> ch, LinkedHashMap::new, Collectors.counting()))
                 .entrySet().stream()
-                .filter(entry -> entry.getValue() == 1)
+                .filter(kv -> kv.getValue() == 1)
                 .findFirst()
                 .map(Map.Entry::getKey)
-                .ifPresent(System.out::println);
+                .orElse(null);
+        System.out.println(firstNonRepeatingCharacter);
 
         List<String> fruits = Arrays.asList("apple", "banana", "apple", "orange", "banana", "apple");
 
         System.out.print("21. Create a Map of Word Frequencies: ");
         Map<String, Long> wordFreq = fruits.stream()
-                .collect(Collectors.groupingBy(fruit -> fruit, Collectors.counting()));
+                .collect(Collectors.groupingBy(f -> f, Collectors.counting()));
         System.out.println(wordFreq);
 
         String str1 = "hello how are you doing";
 
-        System.out.print("22. Count frequency of character in a string and also maintain the insertion order: ");
+        System.out.print("22. Count frequency of each characters in a string and also maintain the insertion order: ");
         LinkedHashMap<Character, Long> characterFreq = str1.chars()
                 .mapToObj(ch -> (char) ch)
                 .collect(Collectors.groupingBy(ch -> ch, LinkedHashMap::new, Collectors.counting()));
@@ -147,12 +160,13 @@ public class StreamPractice {
         System.out.print("24. Find duplicates: ");
         Set<Integer> hs = new HashSet<>();
 
-        Set<Integer> duplicates = ls.stream()
+        List<Integer> duplicates = ls.stream()
                 .filter(num -> !hs.add(num))
-                .collect(Collectors.toSet());
+                .distinct()
+                .toList();
         System.out.println(duplicates); // [8, 2, 5]
 
-        List<Object> objectList = Arrays.asList(1, -9, null, "", " ", "     ");
+        List<Object> objectList = Arrays.asList(1, -9, null, "", " ", "     ", "saurabh");
 
         System.out.print("25. Remove: null, empty string \"\", blank strings like \" \" or \"     \": ");
         List<Object> result = objectList.stream()
@@ -163,23 +177,22 @@ public class StreamPractice {
 
         List<Object> emails = Arrays.asList(88, "yoyo", "saurabh@gmail.com", "joy.com", "Roy12@yahoo.com", "", " ", "   ", null);
         System.out.print("26. Valid emails: ");
-        List<String> result2 = emails.stream()
+        List<String> validEmails = emails.stream()
                 .filter(Objects::nonNull)
                 .filter(obj -> (obj instanceof String) && !(((String) obj).isBlank()))
                 .map(String::valueOf)
                 .filter(str -> str.contains("@gmail.com") || str.contains("@yahoo.com"))
                 .toList();
-        System.out.println(result2);
+        System.out.println(validEmails);
 
         System.out.print("27. Count frequency & sort by frequency of character in a string and also maintain the insertion order: ");
         // Sort the map based on frequency (value) using sorted() and then collect into a LinkedHashMap to maintain insertion order.
         // String str1 = "hello how are you doing";
-        Map<String, Long> sortedMap = str1.chars()
+        LinkedHashMap<Character, Long> sortedMap = str1.chars()
                 .mapToObj(ch -> (char) ch)
-                .map(String::valueOf)
-                .collect(Collectors.groupingBy(str -> str, Collectors.counting()))
+                .collect(Collectors.groupingBy(ch -> ch, Collectors.counting()))
                 .entrySet().stream()
-                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+                .sorted(Map.Entry.<Character, Long>comparingByValue().reversed())
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue,
