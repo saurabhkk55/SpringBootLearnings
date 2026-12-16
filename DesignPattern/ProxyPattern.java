@@ -22,16 +22,16 @@ class EveningAndRainingGreetingService implements GreetingService {
 
 class GreetingServiceProxy implements GreetingService {
 
-    private final GreetingService realGreetingService;
+    private final GreetingService greetingService;
 
-    public GreetingServiceProxy(GreetingService realGreetingService) {
-        this.realGreetingService = realGreetingService;
+    public GreetingServiceProxy(GreetingService greetingService) {
+        this.greetingService = greetingService;
     }
 
     @Override
     public void greet() {
         System.out.println("Morning");   // pre-processing
-        realGreetingService.greet();     // delegation
+        greetingService.greet();     // delegation
         System.out.println("Night");     // post-processing
     }
 }

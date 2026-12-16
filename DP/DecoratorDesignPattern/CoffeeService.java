@@ -81,8 +81,8 @@ public class CoffeeService {
         Coffee coffee1 = new Sugar(new Milk(new SimpleCoffee()));
         String desc1 = coffee1.getDesc();
         int price1 = coffee1.getPrice();
-        System.out.println("Coffee: " + desc1);
-        System.out.println("Price: " + price1);
+        System.out.println("Coffee: " + desc1); // Coffee: Simple coffee + Milk + Sugar
+        System.out.println("Price: " + price1); // Price: 35
 
         System.out.println("========================");
 
@@ -92,7 +92,7 @@ public class CoffeeService {
         coffee2 = new WhippedCream(coffee2);
         String desc2 = coffee2.getDesc();
         int price2 = coffee2.getPrice();
-        System.out.println("Coffee: " + desc2);
-        System.out.println("Price: " + price2);
+        System.out.println("Coffee: " + desc2); // Coffee: Simple coffee + Milk + Sugar + Whipped Cream
+        System.out.println("Price: " + price2); // Price: 45
     }
 }
